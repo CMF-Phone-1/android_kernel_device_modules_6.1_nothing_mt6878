@@ -242,6 +242,7 @@ def define_mgk(
                 kconfig_ext = ":Kconfig.ext",
                 outs = DEFAULT_GKI_OUTS,
                 module_outs = common_eng_modules if build == "eng" else common_userdebug_modules if build == "userdebug" else common_user_modules,
+                strip_modules = True,
                 base_kernel = None,
                 trim_nonlisted_kmi = False,
             )
@@ -473,6 +474,8 @@ DEVCIE_MODULES_INCLUDE="-I\\$(DEVICE_MODULES_PATH)/include"
     if ctx.attr.defconfig_overlays:
         for overlay in ctx.attr.defconfig_overlays:
             defconfig.append("${ROOT_DIR}/" + ctx.attr.device_modules_dir + "/kernel/configs/" + overlay)
+    if ctx.attr.gki_mixed_build:
+        defconfig.append("${ROOT_DIR}/" + ctx.attr.device_modules_dir + "/kernel/configs/sign.config")
     if ctx.attr.build_variant == "eng":
         defconfig.append("${ROOT_DIR}/" + ctx.attr.device_modules_dir + "/kernel/configs/eng.config")
     elif ctx.attr.build_variant == "userdebug":
