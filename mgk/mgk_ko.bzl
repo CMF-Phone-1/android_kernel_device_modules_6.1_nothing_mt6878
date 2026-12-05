@@ -34,9 +34,9 @@ def define_mgk_ko(
                     name = "{}.{}.{}.{}".format(name, project, version, build),
                     srcs = srcs,
                     outs = outs,
-                    kernel_build = "//kernel_device_modules-{}:{}.{}".format(version, project, build),
+                    kernel_build = "//vendor/nothing/mt6878-device-modules:{}.{}".format(project, build),
                     deps = [
-                        "//kernel_device_modules-{}:{}_modules.{}".format(version, project, build),
+                        "//vendor/nothing/mt6878-device-modules:{}_modules.{}".format(project, build),
                     ] + ["{}.{}.{}.{}".format(m, project, version, build) for m in deps],
                 )
 

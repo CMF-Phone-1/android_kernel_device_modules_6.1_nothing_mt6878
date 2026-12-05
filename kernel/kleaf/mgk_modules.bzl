@@ -1,4 +1,4 @@
-load("//kernel-6.1:modules.bzl", "get_gki_modules_list")
+load("//common:modules.bzl", "get_gki_modules_list")
 
 mgk_module_outs = get_gki_modules_list("arm64") + [
     "drivers/firmware/arm_ffa/ffa-module.ko",

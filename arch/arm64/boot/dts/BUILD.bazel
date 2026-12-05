@@ -17,7 +17,7 @@ kernel_dtstree(
             "**/*.bzl",
         ],
     ) + [
-         "//kernel_device_modules-6.1:mgk_dt-bindings",
+         "//vendor/nothing/mt6878-device-modules:mgk_dt-bindings",
     ],
     visibility = ["//visibility:public"],
 )

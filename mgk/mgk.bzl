@@ -56,10 +56,10 @@ def get_kleaf_modules_list(kleaf_modules):
         if p in kleaf_switch:
             is_cus = -1
         else:
-            if m.startswith("//vendor/mediatek/kernel_modules/msync2_frd_cus"):
+            if m.startswith("//vendor/nothing/mt6878-modules/msync2_frd_cus"):
                 kleaf_msync2_customer = 1
                 continue
-            elif m.startswith("//vendor/mediatek/kernel_modules/cpufreq_"):
+            elif m.startswith("//vendor/nothing/mt6878-modules/cpufreq_"):
                 is_cus = -1
             elif p.endswith("_cus"):
                 is_cus = 1
@@ -69,7 +69,7 @@ def get_kleaf_modules_list(kleaf_modules):
                     is_cus = -1
             elif p.startswith("met_drv_secure"):
                 is_cus = -1
-            elif m.startswith("//vendor/mediatek/kernel_modules/mtk_input/"):
+            elif m.startswith("//vendor/nothing/mt6878-modules/mtk_input/"):
                 is_cus = -1
             elif m.startswith("//vendor/mediatek/tests/"):
                 is_cus = -1
@@ -142,13 +142,13 @@ def define_mgk(
             mgk_build_config(
                 name = "{}_build_config.{}".format(name, build),
                 kernel_dir = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "common-{}".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "common-{}".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "common",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "common",
                     "//conditions:default"                           : "common",
                 }),
                 device_modules_dir = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "kernel_device_modules-{}".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "kernel_device_modules-{}".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "vendor/nothing/mt6878-device-modules",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "vendor/nothing/mt6878-device-modules",
                     "//conditions:default"                           : "kernel_device_modules",
                 }),
                 defconfig = mgk_defconfig,
@@ -165,13 +165,13 @@ def define_mgk(
             mgk_build_config(
                 name = "{}_build_config.{}".format(name, build),
                 kernel_dir = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "kernel-{}".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "kernel-{}".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "common",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "common",
                     "//conditions:default"                           : "kernel",
                 }),
                 device_modules_dir = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "kernel_device_modules-{}".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "kernel_device_modules-{}".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "vendor/nothing/mt6878-device-modules",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "vendor/nothing/mt6878-device-modules",
                     "//conditions:default"                           : "kernel_device_modules",
                 }),
                 defconfig = mgk_defconfig,
@@ -185,13 +185,13 @@ def define_mgk(
             mgk_build_config(
                 name = "kernel_aarch64_{}_build_config.{}".format(name, build),
                 kernel_dir = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "kernel-{}".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "kernel-{}".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "common",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "common",
                     "//conditions:default"                           : "kernel",
                 }),
                 device_modules_dir = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "kernel_device_modules-{}".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "kernel_device_modules-{}".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "vendor/nothing/mt6878-device-modules",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "vendor/nothing/mt6878-device-modules",
                     "//conditions:default"                           : "kernel_device_modules",
                 }),
                 defconfig = mgk_defconfig,
@@ -206,8 +206,8 @@ def define_mgk(
             kernel_build(
                 name = "{}.{}".format(name, build),
                 srcs = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : ["//common-{}:kernel_aarch64_sources".format("6.1")],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": ["//common-{}:kernel_aarch64_sources".format("mainline")],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["//common:kernel_aarch64_sources"],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["//common:kernel_aarch64_sources"],
                     "//conditions:default"                           : ["//common:kernel_aarch64_sources"],
                 }) + [
                     ":{}_sources".format(name),
@@ -220,8 +220,8 @@ def define_mgk(
                 kconfig_ext = "Kconfig.ext",
                 strip_modules = True,
                 base_kernel = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : "//common-{}:kernel_aarch64_debug".format("6.1"),
-                    "//build/bazel_mgk_rules:kernel_version_mainline": "//common-{}:kernel_aarch64_debug".format("mainline"),
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : "//common:kernel_aarch64_debug",
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": "//common:kernel_aarch64_debug",
                     "//conditions:default"                           : None,
                 }),
                 modules_prepare_force_generate_headers = True,
@@ -230,12 +230,12 @@ def define_mgk(
             kernel_build(
                 name = "{}_kernel_aarch64.{}".format(name, build),
                 srcs = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : ["//kernel-{}:kernel_aarch64_sources".format("6.1")],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": ["//kernel-{}:kernel_aarch64_sources".format("mainline")],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["//common:kernel_aarch64_sources"],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["//common:kernel_aarch64_sources"],
                     "//conditions:default"                           : ["//kernel:kernel_aarch64_sources"],
                 }) + select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : ["//kernel_device_modules-{}:mgk_configs".format("6.1")],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": ["//kernel_device_modules-{}:mgk_configs".format("mainline")],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["//vendor/nothing/mt6878-device-modules:mgk_configs"],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["//vendor/nothing/mt6878-device-modules:mgk_configs"],
                     "//conditions:default"                           : ["//kernel:mgk_configs"],
                 }),
                 build_config = ":kernel_aarch64_{}_build_config.{}".format(name, build),
@@ -249,8 +249,8 @@ def define_mgk(
             kernel_build(
                 name = "{}.{}".format(name, build),
                 srcs = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : ["//kernel-{}:kernel_aarch64_sources".format("6.1")],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": ["//kernel-{}:kernel_aarch64_sources".format("mainline")],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["//common:kernel_aarch64_sources"],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["//common:kernel_aarch64_sources"],
                     "//conditions:default"                           : ["//kernel:kernel_aarch64_sources"],
                 }) + [
                     ":{}_sources".format(name),
@@ -265,7 +265,7 @@ def define_mgk(
                 base_kernel = ":{}_kernel_aarch64.{}".format(name, build),
                 module_signing_key = "certs/mtk_signing_key.pem",
                 modules_prepare_force_generate_headers = True,
-                dtstree = "//kernel_device_modules-6.1/arch/arm64/boot/dts:mtk_dt",
+                dtstree = "//vendor/nothing/mt6878-device-modules/arch/arm64/boot/dts:mtk_dt",
                 # ABI
                 kmi_symbol_list = symbol_list,
                 trim_nonlisted_kmi = False,
@@ -277,8 +277,8 @@ def define_mgk(
             kernel_modules = [
                 ":{}_modules.{}".format(name, build),
             ] + select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_internal],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_internal],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_internal],
             }),
             kernel_build = ":{}.{}".format(name, build),
@@ -294,22 +294,22 @@ def define_mgk(
             kernel_modules = [
                 ":{}_modules.{}".format(name, build),
             ] + select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_internal],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_internal],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_internal],
             }) + (select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_eng_internal],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_eng_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_eng_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_eng_internal],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_eng_internal],
             }) if build == "eng" else [])
               + (select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_userdebug_internal],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_userdebug_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_userdebug_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_userdebug_internal],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_userdebug_internal],
             }) if build == "userdebug" else [])
               + (select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_user_internal],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_user_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_user_internal],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_user_internal],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_user_internal],
             }) if build == "user" else []),
             kernel_build = ":{}.{}".format(name, build),
@@ -318,8 +318,8 @@ def define_mgk(
             copy_to_dist_dir(
                 name = "{}_internal_dist.{}".format(name, build),
                 data = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : ["//common-{}:kernel_aarch64_debug".format("6.1")],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": ["//common-{}:kernel_aarch64_debug".format("mainline")],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["//common:kernel_aarch64_debug"],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["//common:kernel_aarch64_debug"],
                     "//conditions:default"                           : [],
                 }) + [
                     ":{}.{}".format(name, build),
@@ -331,8 +331,8 @@ def define_mgk(
             copy_to_dist_dir(
                 name = "{}_internal_dist.{}".format(name, build),
                 data = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"    : [":{}_kernel_aarch64.{}".format(name, build)],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": [":{}_kernel_aarch64.{}".format(name, build)],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"    : [":{}_kernel_aarch64.{}".format(name, build)],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": [":{}_kernel_aarch64.{}".format(name, build)],
                     "//conditions:default"                           : ["//kernel:kernel_aarch64.{}".format(build)],
                 }) + [
                     ":{}.{}".format(name, build),
@@ -346,27 +346,27 @@ def define_mgk(
             kernel_modules = [
                 ":{}_modules.{}".format(name, build),
             ] + select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_customer],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_customer],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_customer],
             }) + (select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_eng_customer],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_eng_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_eng_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_eng_customer],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_eng_customer],
             }) if build == "eng" else [])
               + (select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_userdebug_customer],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_userdebug_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_userdebug_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_userdebug_customer],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_userdebug_customer],
             }) if build == "userdebug" else [])
               + (select({
-                "//build/bazel_mgk_rules:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_user_customer],
-                "//build/bazel_mgk_rules:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_user_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["{}.{}.{}.{}".format(m, name, "6.1", build) for m in kleaf_user_customer],
+                "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["{}.{}.{}.{}".format(m, name, "mainline", build) for m in kleaf_user_customer],
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_user_customer],
             }) if build == "user" else [])
               + (select({
-                "@mgk_ko//:msync2_lic_6.1_set": ["//vendor/mediatek/kernel_modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "6.1", build)],
-                "@mgk_ko//:msync2_lic_mainline_set": ["//vendor/mediatek/kernel_modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "mainline", build)],
+                "@mgk_ko//:msync2_lic_6.1_set": ["//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "6.1", build)],
+                "@mgk_ko//:msync2_lic_mainline_set": ["//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "mainline", build)],
                 "//conditions:default": [],
             }) if kleaf_msync2_customer == 1 else []),
             kernel_build = ":{}.{}".format(name, build),
@@ -375,8 +375,8 @@ def define_mgk(
             copy_to_dist_dir(
                 name = "{}_customer_dist.{}".format(name, build),
                 data = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : ["//common-{}:kernel_aarch64_debug".format("6.1")],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": ["//common-{}:kernel_aarch64_debug".format("mainline")],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : ["//common:kernel_aarch64_debug"],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": ["//common:kernel_aarch64_debug"],
                     "//conditions:default"                           : [],
                 }) + [
                     ":{}.{}".format(name, build),
@@ -388,8 +388,8 @@ def define_mgk(
             copy_to_dist_dir(
                 name = "{}_customer_dist.{}".format(name, build),
                 data = select({
-                    "//build/bazel_mgk_rules:kernel_version_6.1"     : [":{}_kernel_aarch64.{}".format(name, build)],
-                    "//build/bazel_mgk_rules:kernel_version_mainline": [":{}_kernel_aarch64.{}".format(name, build)],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_6.1"     : [":{}_kernel_aarch64.{}".format(name, build)],
+                    "//vendor/nothing/mt6878-device-modules/mgk:kernel_version_mainline": [":{}_kernel_aarch64.{}".format(name, build)],
                     "//conditions:default"                           : ["//kernel:kernel_aarch64.{}".format(build)],
                 }) + [
                     ":{}.{}".format(name, build),
@@ -441,18 +441,18 @@ def _mgk_build_config_impl(ctx):
     ext_content.append("\"")
     if has_fpsgo:
         ext_content.append("""
-if [ -d "vendor/mediatek/kernel_modules/fpsgo_int" ]; then
-EXT_MODULES+=" vendor/mediatek/kernel_modules/fpsgo_int"
+if [ -d "vendor/nothing/mt6878-modules/fpsgo_int" ]; then
+EXT_MODULES+=" vendor/nothing/mt6878-modules/fpsgo_int"
 else
-EXT_MODULES+=" vendor/mediatek/kernel_modules/fpsgo_cus"
+EXT_MODULES+=" vendor/nothing/mt6878-modules/fpsgo_cus"
 fi""")
     if has_met:
         ext_content.append("")
-        ext_content.append("EXT_MODULES+=\" vendor/mediatek/kernel_modules/met_drv_v3\"")
-        ext_content.append("""if [ -d "vendor/mediatek/kernel_modules/met_drv_secure_v3" ]; then
-EXT_MODULES+=" vendor/mediatek/kernel_modules/met_drv_secure_v3"
+        ext_content.append("EXT_MODULES+=\" vendor/nothing/mt6878-modules/met_drv_v3\"")
+        ext_content.append("""if [ -d "vendor/nothing/mt6878-modules/met_drv_secure_v3" ]; then
+EXT_MODULES+=" vendor/nothing/mt6878-modules/met_drv_secure_v3"
 fi""")
-        ext_content.append("EXT_MODULES+=\" vendor/mediatek/kernel_modules/met_drv_v3/met_api\"")
+        ext_content.append("EXT_MODULES+=\" vendor/nothing/mt6878-modules/met_drv_v3/met_api\"")
     content = []
     content.append("DEVICE_MODULES_DIR={}".format(ctx.attr.device_modules_dir))
     content.append("KERNEL_DIR={}".format(ctx.attr.kernel_dir))

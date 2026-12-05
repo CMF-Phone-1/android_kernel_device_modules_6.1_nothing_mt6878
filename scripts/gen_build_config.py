@@ -153,7 +153,7 @@ def main(**args):
     file_text.append("EXT_MODULES_TMP=${EXT_MODULES}")
     file_text.append("for dir in ${EXT_MODULES_TMP}")
     file_text.append("do")
-    file_text.append("  if [[ \"${dir}\" == ../vendor/mediatek/kernel_modules/cpufreq_cus ]] || [[ \"${dir}\" == ../vendor/mediatek/kernel_modules/cpufreq_int ]]; then")
+    file_text.append("  if [[ \"${dir}\" == ../../../vendor/nothing/mt6878-modules/cpufreq_cus ]] || [[ \"${dir}\" == ../../../vendor/nothing/mt6878-modules/cpufreq_int ]]; then")
     file_text.append("    continue")
     file_text.append("  fi")
     file_text.append("  if [[ \"${dir}\" == *_int ]]; then")

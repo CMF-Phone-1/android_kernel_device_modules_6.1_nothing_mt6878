@@ -1,6 +1,6 @@
-DEVICE_MODULES_DIR="kernel_device_modules-6.1"
+DEVICE_MODULES_DIR="vendor/nothing/mt6878-device-modules"
 # Compile these modules with the GKI kernel
-KERNEL_DIR="kernel-6.1"
+KERNEL_DIR="common"
 # Compute the path of this project relative to KERNEL_DIR
 DEVICE_MODULES_REL_DIR=$(realpath ${DEVICE_MODULES_DIR} --relative-to ${KERNEL_DIR})
 # for builtin support
@@ -20,23 +20,23 @@ ${DEVICE_MODULES_REL_DIR}/arch/arm64/boot/dts/mediatek/mt6878.dtb
 "
 
 EXT_MODULES+="
-kernel_device_modules-6.1
-../vendor/mediatek/kernel_modules/connectivity/common
-../vendor/mediatek/kernel_modules/connectivity/conninfra
-../vendor/mediatek/kernel_modules/connectivity/conninfra_mt6653
-../vendor/mediatek/kernel_modules/connectivity/connfem
-../vendor/mediatek/kernel_modules/connectivity/gps/gps_stp
-../vendor/mediatek/kernel_modules/connectivity/gps/data_link
-../vendor/mediatek/kernel_modules/connectivity/gps/gps_pwr
-../vendor/mediatek/kernel_modules/connectivity/gps/gps_scp
-../vendor/mediatek/kernel_modules/gpu
-../vendor/mediatek/kernel_modules/connectivity/fmradio
-../vendor/mediatek/kernel_modules/connectivity/wlan/adaptor
-../vendor/mediatek/kernel_modules/connectivity/wlan/adaptor_mt6653
-../vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/wlan_page_pool
-../vendor/mediatek/kernel_modules/connectivity/bt/linux_v2
-../vendor/mediatek/kernel_modules/connectivity/bt/linux_v2_mt6653
-../vendor/mediatek/kernel_modules/hbt_driver_cus
-../vendor/mediatek/kernel_modules/mtkcam
+vendor/nothing/mt6878-device-modules
+../../../vendor/nothing/mt6878-modules/connectivity/common
+../../../vendor/nothing/mt6878-modules/connectivity/conninfra
+../../../vendor/nothing/mt6878-modules/connectivity/conninfra_mt6653
+../../../vendor/nothing/mt6878-modules/connectivity/connfem
+../../../vendor/nothing/mt6878-modules/connectivity/gps/gps_stp
+../../../vendor/nothing/mt6878-modules/connectivity/gps/data_link
+../../../vendor/nothing/mt6878-modules/connectivity/gps/gps_pwr
+../../../vendor/nothing/mt6878-modules/connectivity/gps/gps_scp
+../../../vendor/nothing/mt6878-modules/gpu
+../../../vendor/nothing/mt6878-modules/connectivity/fmradio
+../../../vendor/nothing/mt6878-modules/connectivity/wlan/adaptor
+../../../vendor/nothing/mt6878-modules/connectivity/wlan/adaptor_mt6653
+../../../vendor/nothing/mt6878-modules/connectivity/wlan/adaptor/wlan_page_pool
+../../../vendor/nothing/mt6878-modules/connectivity/bt/linux_v2
+../../../vendor/nothing/mt6878-modules/connectivity/bt/linux_v2_mt6653
+../../../vendor/nothing/mt6878-modules/hbt_driver_cus
+../../../vendor/nothing/mt6878-modules/mtkcam
 ../vendor/mediatek/tests/kernel/ktf_testcase
 "

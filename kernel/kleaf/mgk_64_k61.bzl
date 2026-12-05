@@ -1,4 +1,4 @@
-load("//kernel_device_modules-6.1:kernel/kleaf/mgk_modules.bzl",
+load("//vendor/nothing/mt6878-device-modules:kernel/kleaf/mgk_modules.bzl",
      "mgk_module_outs",
      "mgk_module_eng_outs",
      "mgk_module_userdebug_outs",
@@ -13,69 +13,69 @@ mgk_64_k61_defconfig = "mgk_64_k61_defconfig"
 
 mgk_64_k61_kleaf_modules = [
     # keep sorted
-    "//vendor/mediatek/kernel_modules/connectivity/bt/linux_v2:btmtk_uart_unify",
-    "//vendor/mediatek/kernel_modules/connectivity/bt/linux_v2_mt6653:btmtk_uart_unify_mt6653",
-    "//vendor/mediatek/kernel_modules/connectivity/bt/mt66xx:btif",
-    "//vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/wmt:wmt",
-    #"//vendor/mediatek/kernel_modules/connectivity/bt/mt76xx/sdio:btmtksdio",
-    "//vendor/mediatek/kernel_modules/connectivity/common:wmt_drv",
-    "//vendor/mediatek/kernel_modules/connectivity/connfem:connfem",
-    "//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra",
-    "//vendor/mediatek/kernel_modules/connectivity/conninfra_mt6653:conninfra_mt6653",
-    "//vendor/mediatek/kernel_modules/connectivity/fmradio:fmradio",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v030:gps_drv_dl_v030",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v050:gps_drv_dl_v050",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v051:gps_drv_dl_v051",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v060:gps_drv_dl_v060",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v061:gps_drv_dl_v061",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v061_mt6653:gps_drv_dl_v061_mt6653",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/gps_pwr:gps_pwr",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/gps_scp:gps_scp",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/gps_stp:gps_drv_stp",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac1x:wmt_chrdev_wifi",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac3x:wmt_chrdev_wifi_connac3",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor_mt6653/build/connac3x_6989_6653:wmt_chrdev_wifi_connac3_6989_6653",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac2x/6878:wlan_drv_gen4m_6878",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac2x/6897:wlan_drv_gen4m_6897",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6985_6639:wlan_drv_gen4m_6985_6639",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639:wlan_drv_gen4m_6989_6639",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m_mt6653/build/connac3x/6989_6653:wlan_drv_gen4m_6989_6653",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m_mt6653/build/connac3x/6989_6653_triband:wlan_drv_gen4m_6989_6653_triband",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm:wlan_drv_gen4m_6989_6639_dppm",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_offload:wlan_drv_gen4m_6989_6639_offload",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_mp2:wlan_drv_gen4m_6989_6639_mp2",
-    "//vendor/mediatek/kernel_modules/cpufreq_cus:cpu_freq",
-    "//vendor/mediatek/kernel_modules/cpufreq_int:cpu_hwtest",
-    "//vendor/mediatek/kernel_modules/gpu:gpu",
-    "//vendor/mediatek/kernel_modules/hbt_driver_cus:hbt_cus",
-    "//vendor/mediatek/kernel_modules/hbt_driver:hbt_int",
-    "//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3",
-    "//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_cus",
-    "//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_int",
-    "//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3",
-    "//vendor/mediatek/kernel_modules/mtk_input/FT3518U:ft3518u",
-    "//vendor/mediatek/kernel_modules/mtk_input/GT9886:gt9886",
-    "//vendor/mediatek/kernel_modules/mtk_input/GT9916:gt9916",
-    "//vendor/mediatek/kernel_modules/mtk_input/GOODIX_TS_V1315:goodix_ts_v1315",
-    "//vendor/mediatek/kernel_modules/mtk_input/NT36672C:nt36672c",
-    "//vendor/mediatek/kernel_modules/mtk_input/ST61Y:st61y",
-    "//vendor/mediatek/kernel_modules/mtk_input/fingerprint/goodix/5.10:gf_spi",
-    "//vendor/mediatek/kernel_modules/mtk_input/synaptics_tcm:synaptics_tcm",
-    "//vendor/mediatek/kernel_modules/mtkcam/camsys:camsys",
-    "//vendor/mediatek/kernel_modules/mtkcam/cam_cal/src_v4l2/custom:mtk_cam_cal",
-    "//vendor/mediatek/kernel_modules/mtkcam/ccusys:ccusys",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsensor/src-v4l2:mtk_imgsensor",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys:imgsys",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-aie:mtk-aie",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-hcp:mtk-hcp",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-ipesys-me:mtk-ipesys-me",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-dpe:mtk-dpe",
-    "//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov",
-    "//vendor/mediatek/kernel_modules/sched_cus:sched_cus",
-    "//vendor/mediatek/kernel_modules/sched_int:sched_int",
+    "//vendor/nothing/mt6878-modules/connectivity/bt/linux_v2:btmtk_uart_unify",
+    "//vendor/nothing/mt6878-modules/connectivity/bt/linux_v2_mt6653:btmtk_uart_unify_mt6653",
+    "//vendor/nothing/mt6878-modules/connectivity/bt/mt66xx:btif",
+    "//vendor/nothing/mt6878-modules/connectivity/bt/mt66xx/wmt:wmt",
+    #"//vendor/nothing/mt6878-modules/connectivity/bt/mt76xx/sdio:btmtksdio",
+    "//vendor/nothing/mt6878-modules/connectivity/common:wmt_drv",
+    "//vendor/nothing/mt6878-modules/connectivity/connfem:connfem",
+    "//vendor/nothing/mt6878-modules/connectivity/conninfra:conninfra",
+    "//vendor/nothing/mt6878-modules/connectivity/conninfra_mt6653:conninfra_mt6653",
+    "//vendor/nothing/mt6878-modules/connectivity/fmradio:fmradio",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v030:gps_drv_dl_v030",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v050:gps_drv_dl_v050",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v051:gps_drv_dl_v051",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v060:gps_drv_dl_v060",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v061:gps_drv_dl_v061",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/data_link/plat/v061_mt6653:gps_drv_dl_v061_mt6653",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/gps_pwr:gps_pwr",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/gps_scp:gps_scp",
+    "//vendor/nothing/mt6878-modules/connectivity/gps/gps_stp:gps_drv_stp",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/adaptor/build/connac1x:wmt_chrdev_wifi",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/adaptor/build/connac3x:wmt_chrdev_wifi_connac3",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/adaptor_mt6653/build/connac3x_6989_6653:wmt_chrdev_wifi_connac3_6989_6653",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac2x/6878:wlan_drv_gen4m_6878",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac2x/6897:wlan_drv_gen4m_6897",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac3x/6985_6639:wlan_drv_gen4m_6985_6639",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639:wlan_drv_gen4m_6989_6639",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m_mt6653/build/connac3x/6989_6653:wlan_drv_gen4m_6989_6653",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m_mt6653/build/connac3x/6989_6653_triband:wlan_drv_gen4m_6989_6653_triband",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm:wlan_drv_gen4m_6989_6639_dppm",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_offload:wlan_drv_gen4m_6989_6639_offload",
+    "//vendor/nothing/mt6878-modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_mp2:wlan_drv_gen4m_6989_6639_mp2",
+    "//vendor/nothing/mt6878-modules/cpufreq_cus:cpu_freq",
+    "//vendor/nothing/mt6878-modules/cpufreq_int:cpu_hwtest",
+    "//vendor/nothing/mt6878-modules/gpu:gpu",
+    "//vendor/nothing/mt6878-modules/hbt_driver_cus:hbt_cus",
+    "//vendor/nothing/mt6878-modules/hbt_driver:hbt_int",
+    "//vendor/nothing/mt6878-modules/met_drv_secure_v3:met_drv_secure_v3",
+    "//vendor/nothing/mt6878-modules/met_drv_v3/met_api:met_api_v3_cus",
+    "//vendor/nothing/mt6878-modules/met_drv_v3/met_api:met_api_v3_int",
+    "//vendor/nothing/mt6878-modules/met_drv_v3:met_drv_v3",
+    "//vendor/nothing/mt6878-modules/mtk_input/FT3518U:ft3518u",
+    "//vendor/nothing/mt6878-modules/mtk_input/GT9886:gt9886",
+    "//vendor/nothing/mt6878-modules/mtk_input/GT9916:gt9916",
+    "//vendor/nothing/mt6878-modules/mtk_input/GOODIX_TS_V1315:goodix_ts_v1315",
+    "//vendor/nothing/mt6878-modules/mtk_input/NT36672C:nt36672c",
+    "//vendor/nothing/mt6878-modules/mtk_input/ST61Y:st61y",
+    "//vendor/nothing/mt6878-modules/mtk_input/fingerprint/goodix/5.10:gf_spi",
+    "//vendor/nothing/mt6878-modules/mtk_input/synaptics_tcm:synaptics_tcm",
+    "//vendor/nothing/mt6878-modules/mtkcam/camsys:camsys",
+    "//vendor/nothing/mt6878-modules/mtkcam/cam_cal/src_v4l2/custom:mtk_cam_cal",
+    "//vendor/nothing/mt6878-modules/mtkcam/ccusys:ccusys",
+    "//vendor/nothing/mt6878-modules/mtkcam/imgsensor/src-v4l2:mtk_imgsensor",
+    "//vendor/nothing/mt6878-modules/mtkcam/imgsys:imgsys",
+    "//vendor/nothing/mt6878-modules/mtkcam/mtk-aie:mtk-aie",
+    "//vendor/nothing/mt6878-modules/mtkcam/mtk-hcp:mtk-hcp",
+    "//vendor/nothing/mt6878-modules/mtkcam/mtk-ipesys-me:mtk-ipesys-me",
+    "//vendor/nothing/mt6878-modules/mtkcam/mtk-dpe:mtk-dpe",
+    "//vendor/nothing/mt6878-modules/mtkcam/scpsys/mtk-aov:mtk_aov",
+    "//vendor/nothing/mt6878-modules/sched_cus:sched_cus",
+    "//vendor/nothing/mt6878-modules/sched_int:sched_int",
 ]
 
 mgk_64_k61_kleaf_eng_modules = [
@@ -883,18 +883,18 @@ mgk_64_k61_platform_device_user_modules = {
 
 def get_overlay_modules_list():
     if "fpga.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/fpsgo_cus:fpsgo_cus")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/fpsgo_int:fpsgo_int")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/fpsgo_cus:fpsgo_cus")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/fpsgo_int:fpsgo_int")
 
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3")
-        mgk_64_k61_kleaf_modules.append("//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3_default")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_cus")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_int")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3")
-        mgk_64_k61_kleaf_modules.append("//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3_default")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/met_drv_secure_v3:met_drv_secure_v3")
+        mgk_64_k61_kleaf_modules.append("//vendor/nothing/mt6878-modules/met_drv_secure_v3:met_drv_secure_v3_default")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/met_drv_v3/met_api:met_api_v3_cus")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/met_drv_v3/met_api:met_api_v3_int")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/met_drv_v3:met_drv_v3")
+        mgk_64_k61_kleaf_modules.append("//vendor/nothing/mt6878-modules/met_drv_v3:met_drv_v3_default")
 
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/msync2_frd_cus/build:msync2_frd_cus")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/msync2_frd_int:msync2_frd_int")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus")
+        mgk_64_k61_kleaf_modules.remove("//vendor/nothing/mt6878-modules/msync2_frd_int:msync2_frd_int")
 
         mgk_64_k61_kleaf_eng_modules.remove("//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase")
         mgk_64_k61_kleaf_eng_modules.append("//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase_fpga")

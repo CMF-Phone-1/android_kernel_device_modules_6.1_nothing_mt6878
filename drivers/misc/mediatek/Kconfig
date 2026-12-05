@@ -243,7 +243,7 @@ config EXT_MODULES
 	help
 	  Specify out-of-tree kernel modules to build in order
 	  The value must be kernel module repo list, such as
-	  "vendor/mediatek/kernel_modules/connectivity/common vendor/mediatek/kernel_modules/connectivity/gps"
+	  "vendor/nothing/mt6878-modules/connectivity/common vendor/nothing/mt6878-modules/connectivity/gps"
 endmenu # Config
 
 menu "Misc configs"

@@ -25,7 +25,7 @@ endef
 
 ifeq ($(wildcard $(TARGET_PREBUILT_KERNEL)),)
 KERNEL_MAKE_DEPENDENCIES := $(shell $(call FIND_NO_VCS,$(KERNEL_DIR),) | sort)
-KERNEL_MAKE_DEPENDENCIES += $(shell $(call FINDL_NO_VCS,vendor/mediatek/kernel_modules,) | sort)
+KERNEL_MAKE_DEPENDENCIES += $(shell $(call FINDL_NO_VCS,vendor/nothing/mt6878-modules,) | sort)
 ifdef MTK_GKI_PREBUILTS_DIR
 KERNEL_MAKE_DEPENDENCIES += $(wildcard $(MTK_GKI_PREBUILTS_DIR)/*)
 endif
