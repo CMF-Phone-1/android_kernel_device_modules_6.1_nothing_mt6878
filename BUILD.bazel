@@ -77,3 +77,13 @@ define_mgk(
     dtb_files = ["mt6878.dtb"],
 )
 
+load("//vendor/mediatek/bazel_mgk_rules:mgk_dist.bzl", "define_mgk_dist")
+load(":mt6878_dist_files.bzl", "MT6878_DIST_FILES")
+
+define_mgk_dist(
+    name = "mt6878",
+    project = "mgk_64_k61",
+    files = MT6878_DIST_FILES,
+    gki_modules_load = ":system_dlkm.modules.load",
+    uapi_headers = ":mgk_64_k61.user_uapi_headers",
+)
