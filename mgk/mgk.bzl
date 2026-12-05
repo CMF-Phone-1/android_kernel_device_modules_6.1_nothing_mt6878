@@ -16,9 +16,7 @@ load(
     "//build/bazel_common_rules/dist:dist.bzl",
     "copy_to_dist_dir",
 )
-load("@mgk_info//:dict.bzl",
-    "DEFCONFIG_OVERLAYS",
-)
+load(":mgk_info.bzl", "DEFCONFIG_OVERLAYS")
 
 kernel_versions_and_projects = {
    "6.1": "mgk_64_k61 mgk_64_aging_k61 mgk_64_entry_level_k61 mgk_64_fpga_k61 mgk_64_k61_thinmodem mgk_64_k61_wifi mgk_64_kasan_k61 mgk_64_khwasan_k61 mgk_64_pkvm_k61 mgk_64_vulscan_k61",
@@ -365,8 +363,8 @@ def define_mgk(
                 "//conditions:default"                           : ["{}.{}".format(m, build) for m in kleaf_user_customer],
             }) if build == "user" else [])
               + (select({
-                "@mgk_ko//:msync2_lic_6.1_set": ["//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "6.1", build)],
-                "@mgk_ko//:msync2_lic_mainline_set": ["//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "mainline", build)],
+                "//vendor/nothing/mt6878-device-modules/mgk:msync2_lic_6.1_set": ["//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "6.1", build)],
+                "//vendor/nothing/mt6878-device-modules/mgk:msync2_lic_mainline_set": ["//vendor/nothing/mt6878-modules/msync2_frd_cus/build:msync2_frd_cus.{}.{}.{}".format(name, "mainline", build)],
                 "//conditions:default": [],
             }) if kleaf_msync2_customer == 1 else []),
             kernel_build = ":{}.{}".format(name, build),
@@ -459,7 +457,7 @@ fi""")
     if ctx.attr.config_is_local[BuildSettingInfo].value:
         content.append("DEVICE_MODULES_REL_DIR=../kernel/${DEVICE_MODULES_DIR}")
     else:
-        content.append("DEVICE_MODULES_REL_DIR=$(realpath ${DEVICE_MODULES_DIR} --relative-to ${KERNEL_DIR})")
+        content.append("DEVICE_MODULES_REL_DIR=$(realpath -m ${DEVICE_MODULES_DIR} --relative-to ${KERNEL_DIR})")
     content.append("""
 . ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 . ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -523,7 +521,7 @@ mgk_build_config = rule(
             default = "//build/kernel/kleaf:config_local",
         ),
         "mgk_internal": attr.label(
-            default = "@mgk_internal//:mgk_internal",
+            default = "//vendor/nothing/mt6878-device-modules/mgk:mgk_internal",
         ),
     },
 )

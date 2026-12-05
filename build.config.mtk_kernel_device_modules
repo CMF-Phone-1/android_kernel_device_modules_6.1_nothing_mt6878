@@ -2,7 +2,7 @@ DEVICE_MODULES_DIR="vendor/nothing/mt6878-device-modules"
 # Compile these modules with the GKI kernel
 KERNEL_DIR="common"
 # Compute the path of this project relative to KERNEL_DIR
-DEVICE_MODULES_REL_DIR=$(realpath ${DEVICE_MODULES_DIR} --relative-to ${KERNEL_DIR})
+DEVICE_MODULES_REL_DIR=$(realpath -m ${DEVICE_MODULES_DIR} --relative-to ${KERNEL_DIR})
 # for builtin support
 GKI_DEVICE_MODULES_REL_DIR=${DEVICE_MODULES_REL_DIR}
 KCONFIG_EXT_PREFIX=${DEVICE_MODULES_DIR}

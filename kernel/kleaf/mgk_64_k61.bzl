@@ -5,9 +5,7 @@ load("//vendor/nothing/mt6878-device-modules:kernel/kleaf/mgk_modules.bzl",
      "mgk_module_user_outs"
 )
 
-load("@mgk_info//:dict.bzl",
-    "DEFCONFIG_OVERLAYS",
-)
+load("//vendor/nothing/mt6878-device-modules/mgk:mgk_info.bzl", "DEFCONFIG_OVERLAYS")
 
 mgk_64_k61_defconfig = "mgk_64_k61_defconfig"
 
