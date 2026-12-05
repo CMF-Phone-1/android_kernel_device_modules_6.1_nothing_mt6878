@@ -8,6 +8,7 @@ package(
 load("//vendor/nothing/mt6878-device-modules/mgk:mgk.bzl", "define_mgk")
 
 mgk_kmi_symbol_list = "//common:android/abi_gki_aarch64_mtk"
+mgk_additional_kmi_symbol_lists = ["//common:aarch64_additional_kmi_symbol_lists"]
 
 filegroup(
         name = "mgk_configs",
@@ -72,6 +73,7 @@ define_mgk(
     device_user_modules = mgk_64_k61_device_user_modules,
     platform_device_user_modules = mgk_64_k61_platform_device_user_modules,
     symbol_list = mgk_kmi_symbol_list,
+    additional_symbol_lists = mgk_additional_kmi_symbol_lists,
     dtb_files = ["mt6878.dtb"],
 )
 

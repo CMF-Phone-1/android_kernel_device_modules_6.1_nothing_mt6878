@@ -100,6 +100,7 @@ def define_mgk(
         device_user_modules,
         platform_device_user_modules,
         symbol_list,
+        additional_symbol_lists,
         dtb_files = None):
     mgk_defconfig_overlays = []
     for o in DEFCONFIG_OVERLAYS.split(" "):
@@ -243,6 +244,8 @@ def define_mgk(
                 strip_modules = True,
                 base_kernel = None,
                 trim_nonlisted_kmi = False,
+                kmi_symbol_list = symbol_list,
+                additional_kmi_symbol_lists = additional_symbol_lists,
             )
             kernel_build(
                 name = "{}.{}".format(name, build),
@@ -267,6 +270,7 @@ def define_mgk(
                 # ABI
                 kmi_symbol_list = symbol_list,
                 trim_nonlisted_kmi = False,
+                additional_kmi_symbol_lists = additional_symbol_lists,
                 kmi_symbol_list_strict_mode = False,
                 collect_unstripped_modules = True,
             )
