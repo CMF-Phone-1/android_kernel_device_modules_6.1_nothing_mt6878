@@ -262,7 +262,7 @@ def define_mgk(
                 module_outs = common_eng_modules if build == "eng" else common_userdebug_modules if build == "userdebug" else common_user_modules,
                 build_config = ":{}_build_config.{}".format(name, build),
                 kconfig_ext = "Kconfig.ext",
-                strip_modules = False,
+                strip_modules = True,
                 base_kernel = ":{}_kernel_aarch64.{}".format(name, build),
                 module_signing_key = "certs/mtk_signing_key.pem",
                 modules_prepare_force_generate_headers = True,
